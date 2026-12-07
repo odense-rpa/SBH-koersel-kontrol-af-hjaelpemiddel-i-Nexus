@@ -1,7 +1,7 @@
 import asyncio
 import logging
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from kmd_nexus_client.manager import NexusClientManager
 from kmd_nexus_client.tree_helpers import (
     filter_by_predicate,
@@ -34,7 +34,7 @@ async def populate_queue(workqueue: Workqueue):
         "text": "",
         "processTemplateIds": ["753"],
         "startIndex": 0,
-        "createdDateFrom": "01-01-1980",
+        "createdDateFrom": (datetime.today() - timedelta(weeks=1)).strftime("%d-%m-%Y"),
         "createdDateTo": datetime.today().strftime("%d-%m-%Y"),
     }
 
